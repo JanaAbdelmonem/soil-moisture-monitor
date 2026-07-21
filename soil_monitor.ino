@@ -1,7 +1,10 @@
 int RED = 9;
 int GREEN = 10;
 int BLUE = 11;
-int BUZZER = 8; //wiring
+int BUZZER = 8;
+
+#include <LiquidCrystal.h>
+LiquidCrystal lcd(12, 13, 7, 5, 4, 3);
 
 void setup() {
   pinMode(RED, OUTPUT);
@@ -9,6 +12,8 @@ void setup() {
   pinMode(BLUE, OUTPUT);
   pinMode(BUZZER, OUTPUT);
   Serial.begin(9600);
+  lcd.begin(16, 2);
+  lcd.print("Hello Jana!");
 }
 
 void beepAlert() {
